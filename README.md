@@ -1,5 +1,10 @@
 # tokfuse
 
+[![PyPI](https://img.shields.io/pypi/v/tokfuse?style=flat-square&color=0969da)](https://pypi.org/project/tokfuse/)
+[![CI](https://github.com/ByKite/tokfuse/actions/workflows/ci.yml/badge.svg)](https://github.com/ByKite/tokfuse/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776ab?style=flat-square)](https://pypi.org/project/tokfuse/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE)
+
 Fail-closed spend pre-reservation proxy and tool-loop circuit breaker for CLI and MCP AI agents.
 
 ```bash
