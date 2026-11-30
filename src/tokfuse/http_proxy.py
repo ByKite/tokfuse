@@ -422,6 +422,7 @@ class TokfuseProxyServer:
         err_type: str,
         event: TripEvent,
     ) -> None:
+        self._record_trip(event)
         body = _format_error_envelope(provider, err_type, f"[tokfuse] {event.message}")
         handler.close_connection = True
         handler.send_response(status)
@@ -431,7 +432,6 @@ class TokfuseProxyServer:
         handler.end_headers()
         handler.wfile.write(body)
         handler.wfile.flush()
-        self._record_trip(event)
 
     def _handle(self, handler: BaseHTTPRequestHandler, method: str) -> None:
         provider, upstream_url = build_upstream_url(
