@@ -654,19 +654,6 @@ class TokfuseProxyServer:
                 return True
 
             resp_body = resp.read()
-            handler.close_connection = True
-            handler.send_response(resp.status)
-            for hk, hv in resp.getheaders():
-                if hk.lower() in HOP_BY_HOP_HEADERS:
-                    continue
-                handler.send_header(hk, hv)
-            handler.send_header("Content-Length", str(len(resp_body)))
-            handler.send_header("Connection", "close")
-            handler.end_headers()
-            if resp_body:
-                handler.wfile.write(resp_body)
-            handler.wfile.flush()
-
             if reservation_id is not None and rate is not None:
                 if resp.status >= 400:
                     self.config.ledger.settle(reservation_id, actual_usd=0.0)
@@ -692,8 +679,23 @@ class TokfuseProxyServer:
                         input_tokens=in_t,
                         output_tokens=out_t,
                     )
+
+            handler.close_connection = True
+            handler.send_response(resp.status)
+            for hk, hv in resp.getheaders():
+                if hk.lower() in HOP_BY_HOP_HEADERS:
+                    continue
+                handler.send_header(hk, hv)
+            handler.send_header("Content-Length", str(len(resp_body)))
+            handler.send_header("Connection", "close")
+            handler.end_headers()
+            if resp_body:
+                handler.wfile.write(resp_body)
+            handler.wfile.flush()
             return True
         except OSError as exc:
+            if reservation_id is not None:
+                self.config.ledger.settle(reservation_id, actual_usd=0.0)
             err_payload = _format_error_envelope(
                 "openai",
                 "tokfuse_upstream_error",
@@ -710,8 +712,6 @@ class TokfuseProxyServer:
                 handler.wfile.flush()
             except OSError:
                 pass
-            if reservation_id is not None:
-                self.config.ledger.settle(reservation_id, actual_usd=0.0)
             return True
         finally:
             conn.close()
