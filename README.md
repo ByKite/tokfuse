@@ -46,6 +46,8 @@ Run directly without installing via [`uv`](https://docs.astral.sh/uv/):
 
 ```bash
 uvx tokfuse --version
+# Or run directly from GitHub before PyPI mirror sync:
+uvx --from git+https://github.com/ByKite/tokfuse tokfuse --version
 ```
 
 Or install into an isolated tool environment:

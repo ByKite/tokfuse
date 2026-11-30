@@ -3,6 +3,7 @@ name: Publish to PyPI
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,6 +23,7 @@ jobs:
 
   publish:
     needs: build
+    if: github.event_name == 'workflow_dispatch' || vars.PYPI_OIDC_CONFIGURED == 'true'
     runs-on: ubuntu-latest
     environment:
       name: pypi
