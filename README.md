@@ -5,19 +5,14 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776ab?style=flat-square)](https://pypi.org/project/tokfuse/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE)
 
-Fail-closed spend pre-reservation proxy and tool-loop circuit breaker for CLI and MCP AI agents.
+Pre-flight LLM spend reservation proxy and `stdio` MCP loop circuit breaker for autonomous agents.
 
 ```bash
 # Wrap any OpenAI- or Anthropic-backed agent CLI with a hard $1.50 pre-reserved cap and 3-turn loop fuse
 uvx tokfuse --max-usd 1.50 --max-loop 3 -- python run_agent.py
 ```
 
-```text
-$ uvx tokfuse --max-usd 0.50 --max-loop 3 -- python subagent_swarm.py
-[tokfuse] TRIPPED (budget) | Pre-flight reservation $0.1840 for 'claude-sonnet-4-20250514' exceeds session --max-usd $0.5000 ($0.0612 unreserved remaining). | settled=$0.4388 calls=6
-$ echo $?
-75
-```
+![tokfuse terminal demo](./assets/demo.svg)
 
 Wrap any `stdio` MCP server (Claude Code, Codex, OpenCode, Cursor, local models) to stop identical or ping-pong `tools/call` loops and reap orphan server processes on exit:
 
